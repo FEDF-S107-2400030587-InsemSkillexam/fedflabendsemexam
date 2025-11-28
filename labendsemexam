@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Form</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #f4f4f4;
+  }
+  .form-step {
+    display: none;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 400px;
+    margin: auto;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .form-step.active {
+    display: block;
+  }
+  input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+  }
+  button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 4px;
+    background-color: #007BFF;
+    color: white;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #0056b3;
+  }
+</style>
+</head>
+<body>
+
+<h2 style="text-align:center;">Student Registration</h2>
+
+<form id="studentForm">
+  <!-- Step 1 -->
+  <div class="form-step active" id="step1">
+    <h3>Step 1: Enter Details</h3>
+    <input type="text" id="name" placeholder="Enter Name" required>
+    <input type="email" id="email" placeholder="Enter Email" required>
+    <button type="button" id="nextBtn">Next</button>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="form-step" id="step2">
+    <h3>Step 2: Summary</h3>
+    <p><strong>Name:</strong> <span id="summaryName"></span></p>
+    <p><strong>Email:</strong> <span id="summaryEmail"></span></p>
+    <button type="button" id="backBtn">Back</button>
+    <button type="submit">Submit</button>
+  </div>
+</form>
+
+<script>
+  const step1 = document.getElementById('step1');
+  const step2 = document.getElementById('step2');
+  const nextBtn = document.getElementById('nextBtn');
+  const backBtn = document.getElementById('backBtn');
+  const summaryName = document.getElementById('summaryName');
+  const summaryEmail = document.getElementById('summaryEmail');
+
+  nextBtn.addEventListener('click', () => {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    
+    if (name === '' || email === '') {
+      alert('Please enter both name and email.');
+      return;
+    }
+
+    // Set summary
+    summaryName.textContent = name;
+    summaryEmail.textContent = email;
+
+    step1.classList.remove('active');
+    step2.classList.add('active');
+  });
+
+  backBtn.addEventListener('click', () => {
+    step2.classList.remove('active');
+    step1.classList.add('active');
+  });
+
+  document.getElementById('studentForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Form submitted successfully!');
+    // You can also add code to send data to a server here
+  });
+</script>
+
+</body>
+</html>
